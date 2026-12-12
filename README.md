@@ -8,7 +8,7 @@ or assets, and it is not affiliated with or endorsed by Nintendo.
 ## Status
 
 Tested on an RG34XX-SP (H700, 1 GB) with muOS: it boots and plays at roughly 25-27 fps with the shader
-cache warm. Audio is audible but crackles randomly; under investigation. Only the USA disc is supported.
+cache warm. There is no audio yet: the Wind Waker DSP microcode is recognised, but no sound is heard on the device; under investigation. Only the USA disc is supported.
 
 ## Building
 
