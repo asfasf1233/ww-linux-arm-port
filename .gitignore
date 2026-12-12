@@ -15,3 +15,11 @@ cache/
 # Catalogue images are captures of the game; the packager adds them when present.
 packaging/ports/*/screenshot.jpg
 packaging/ports/*/cover.jpg
+out/
+dist/
+pkg/
+*.rvz
+*.iso
+*.gcm
+*.ciso
+*.zip

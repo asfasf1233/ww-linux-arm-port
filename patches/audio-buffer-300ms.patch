@@ -1,0 +1,13 @@
+diff --git a/frontend/src/frontend.cpp b/frontend/src/frontend.cpp
+index f2f5171..fc0ecac 100644
+--- a/frontend/src/frontend.cpp
++++ b/frontend/src/frontend.cpp
+@@ -386,7 +386,7 @@ struct Audio {
+     void push(const std::int16_t* samples, std::size_t frames, unsigned rate) {
+         if (!output.is_open() || output.sample_rate() != rate) {
+             output.close();
+-            output.open_push(rate);
++            output.open_push(rate, 300);
+             if (const std::string error = output.device_error(); !error.empty() && !reported) {
+                 log("Audio: %s\n", error.c_str());
+                 reported = true;

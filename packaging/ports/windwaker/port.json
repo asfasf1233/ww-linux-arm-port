@@ -1,0 +1,34 @@
+{
+  "version": 4,
+  "name": "windwaker.zip",
+  "items": [
+    "Wind Waker.sh",
+    "windwaker"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "The Legend of Zelda: The Wind Waker",
+    "porter": [
+      "asfasf1233"
+    ],
+    "desc": "An experimental native port of The Wind Waker: the game's code is translated from your own disc on the device and runs on gc-recomp and Starlet.",
+    "desc_md": null,
+    "inst": "Copy your own disc image of The Wind Waker (USA, GZLE01) as .iso, .gcm or .rvz to the windwaker/gamefiles folder, next to the Wind Waker launcher in your ports folder. The first launch translates the game's code from the disc.",
+    "inst_md": null,
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": true,
+    "runtime": [],
+    "store": [],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": "2.27"
+  }
+}

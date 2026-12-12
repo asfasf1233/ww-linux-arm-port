@@ -1,71 +1,37 @@
-# Luigi's Mansion Linux ARM
+# The Wind Waker for Linux ARM handhelds (experimental)
 
-Luigi's Mansion running natively on Linux ARM handhelds through
-[PortMaster](https://portmaster.games). No emulator: on first launch
-[gc-recomp](https://github.com/Producdevity/gc-recomp) translates the game's
-PowerPC code from your own disc into native AArch64 code and keeps it on the
-device. [Starlet](https://github.com/Producdevity/starlet) draws the game and
-reads the disc.
-
-<p align="center"><img src="docs/screenshot.jpg" alt="Luigi's Mansion running on a handheld" width="480"></p>
-
-You need your own copy of the game: USA (`GLME01`, revision 0) as an ISO, GCM
-or RVZ image. Install steps and controls are in the
-[package README](packaging/ports/luigismansion/README.md).
-
-This is an unofficial fan project, not affiliated with Nintendo.
+An unofficial PortMaster port of The Legend of Zelda: The Wind Waker (USA, GZLE01 rev 0), built on
+[gc-recomp](https://github.com/Producdevity/gc-recomp) and Starlet by Producdevity. The game's code is
+translated on the device from your own disc image at first launch. This repository contains no game code
+or assets, and it is not affiliated with or endorsed by Nintendo.
 
 ## Status
 
-Playable on Allwinner H700 handhelds under muOS and KNULLI, and it has booted
-on ROCKNIX and on AmberELEC (R36S). Scripted runs get through Boolossus into
-Area 4 with saves made by the game. King Boo hasn't been reached yet.
+Tested on an RG34XX-SP (H700, 1 GB) with muOS: it boots and plays at roughly 25-27 fps with the shader
+cache warm. Audio is audible but crackles randomly; under investigation. Only the USA disc is supported.
 
-The game runs at 30 fps on the console. On an RG35XX-H the foyer runs at
-26-30 fps and the busiest 1F rooms drop to about 23.
+## Building
 
-## Layout
+Cross-compile with clang and a Debian bullseye arm64 sysroot, as in the
+[lm-linux-arm-port](https://github.com/Producdevity/lm-linux-arm-port) README this project started from:
 
-- `config`: the game's recompiler configuration and Yasiki's function list.
-- `src`: the port's entry point and the second-screen map.
-- `third_party/gc-recomp`: the pinned recompiler and runtime, with Starlet and
-  the [in-game menu and performance overlay](https://github.com/Producdevity/sbc-port-overlay)
-  inside it. Use `-DGC_RECOMP_DIR=/path` to build against another checkout.
-- `packaging/ports/luigismansion`: the PortMaster launcher and package files.
-- `tools/package-portmaster.sh`: builds the PortMaster zip from a build
-  directory.
+    cmake -B out -G Ninja -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_TOOLCHAIN_FILE=third_party/gc-recomp/cmake/aarch64-linux.cmake \
+      -DGC_SYSROOT=<sysroot> -DGC_CLANG=<clang> -DGC_CLANGXX=<clang++> -DGC_LLD=<ld.lld> \
+      -DSTARLET_GLES_INCLUDE_DIR=<sysroot>/usr/include \
+      -DSTARLET_GLES_LIBRARY=<sysroot>/usr/lib/aarch64-linux-gnu/libGLESv2.so
+    cmake --build out --target ww
+    tools/package-portmaster.sh out dist
 
-## Build for a handheld
+`patches/` holds optional edits to the gc-recomp submodule (apply with `git -C third_party/gc-recomp apply`).
 
-Clone with the submodules:
+## Install
 
-```sh
-git clone --recurse-submodules https://github.com/Producdevity/lm-linux-arm-port.git
-```
+Put your own USA disc image (.iso, .gcm or .rvz) in `windwaker/gamefiles`.
 
-Cross-compile with clang and a Debian bullseye arm64 sysroot that has SDL2 and
-GLES 3 development files:
+## Credits
 
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_TOOLCHAIN_FILE=third_party/gc-recomp/cmake/aarch64-linux.cmake \
-  -DGC_SYSROOT=<sysroot> -DGC_CLANG=<clang> -DGC_CLANGXX=<clang++> -DGC_LLD=<ld.lld> \
-  -DSTARLET_GLES_INCLUDE_DIR=<sysroot>/usr/include \
-  -DSTARLET_GLES_LIBRARY=<sysroot>/usr/lib/aarch64-linux-gnu/libGLESv2.so
-cmake --build build --target luigi
-tools/package-portmaster.sh build dist
-```
+- Producdevity: gc-recomp, Starlet, sbc-port-overlay and the Luigi's Mansion port this was copied from.
+- zeldaret/tww: the function list in `config/GZLE01.symbols.txt` (CC0).
 
-`dist/luigismansion.zip` installs like any PortMaster port.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-GPL-3.0, see [LICENSE](LICENSE). gc-recomp and Starlet are GPL-3.0 too. The
-function list from [Yasiki](https://github.com/Moddimation/Yasiki), the Luigi's
-Mansion decompilation, is CC0, and the Zstandard decoder is BSD. Details are in
-[THIRD_PARTY.md](THIRD_PARTY.md). Code translated from your disc stays the
-game's and isn't covered by this license.
+Licensed under GPL-3.0, like the code it derives from.

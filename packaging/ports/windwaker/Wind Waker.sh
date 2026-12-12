@@ -16,7 +16,7 @@ source $controlfolder/control.txt
 [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
 get_controls
 
-GAMEDIR="/$directory/ports/luigismansion"
+GAMEDIR="/$directory/ports/windwaker"
 cd "$GAMEDIR"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 echo "Package: $(cat VERSION 2>/dev/null || echo unknown)"
@@ -30,7 +30,7 @@ for f in gamefiles/*; do
 done
 if [ -z "$disc" ]; then
   echo "No disc image in $GAMEDIR/gamefiles."
-  pm_message "Copy your Luigi's Mansion disc image (USA, GLME01) as .iso, .gcm or .rvz into luigismansion/gamefiles."
+  pm_message "Copy your The Wind Waker disc image (USA, GZLE01) as .iso, .gcm or .rvz into windwaker/gamefiles."
   sleep 5
   pm_finish
   exit 1
@@ -44,17 +44,17 @@ if [ "$CFW_NAME" = AmberELEC ] && grep ',GO-Super Gamepad,' <<< "$sdl_controller
 fi
 
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
-$ESUDO chmod +x "$GAMEDIR/luigi.${DEVICE_ARCH}"
+$ESUDO chmod +x "$GAMEDIR/ww.${DEVICE_ARCH}"
 mkdir -p saves cache
 
-$GPTOKEYB "luigi.${DEVICE_ARCH}" &
-pm_platform_helper "$GAMEDIR/luigi.${DEVICE_ARCH}"
-./luigi.${DEVICE_ARCH} "$disc" saves cache
+$GPTOKEYB "ww.${DEVICE_ARCH}" &
+pm_platform_helper "$GAMEDIR/ww.${DEVICE_ARCH}"
+./ww.${DEVICE_ARCH} "$disc" saves cache
 status=$?
 
 if [ "$status" -gt 128 ] && [ "$status" -ne 143 ]; then
   echo "The game was stopped by signal $((status - 128))."
-  dmesg 2>/dev/null | grep -i -A2 "luigi" | tail -n 12
+  dmesg 2>/dev/null | grep -i -A2 "ww" | tail -n 12
 fi
 
 pm_finish
